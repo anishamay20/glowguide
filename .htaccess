@@ -1,0 +1,16 @@
+RewriteEngine On
+
+# Redirect /post/slug to blog.php?slug=slug
+RewriteRule ^post/([a-z0-9-]+)/?$ blog.php?slug=$1 [L,QSA]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect data folder
+<FilesMatch "\.(json)$">
+    Require all denied
+</FilesMatch>
